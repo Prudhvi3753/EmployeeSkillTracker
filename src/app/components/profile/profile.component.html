@@ -1,0 +1,106 @@
+<div class="profile-container">
+    <header class="page-header">
+        <h1>My Profile</h1>
+        <p>Manage your personal information, career goals, and professional experience.</p>
+    </header>
+
+    @if (isLoading()) {
+    <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading your profile...</p>
+    </div>
+    } @else {
+    @if (error()) {
+    <div class="profile-card error-tip"
+        style="margin-bottom: 2rem; border-left: 4px solid #ef4444; background: #fff1f2; padding: 1rem; border-radius: 8px;">
+        <p style="color: #991b1b; font-weight: 600; font-size: 0.9rem; margin: 0;">{{ error() }}</p>
+    </div>
+    }
+
+    @if (profile(); as p) {
+    <div class="profile-grid">
+        <!-- Personal Info Card -->
+        <div class="profile-card">
+            <div class="card-header">
+                <div class="icon-circle">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+                <h3>Personal Details</h3>
+            </div>
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" [(ngModel)]="p.fullName" placeholder="Enter your name">
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" [value]="p.email" disabled title="Email cannot be changed">
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" [(ngModel)]="p.phoneNumber" placeholder="e.g. +1 555-0101">
+            </div>
+
+            <div class="form-group">
+                <label>Department</label>
+                <input type="text" [(ngModel)]="p.department" placeholder="e.g. Engineering">
+            </div>
+        </div>
+
+        <!-- Career Path Card -->
+        <div class="profile-card career-card">
+            <div class="card-header">
+                <div class="icon-circle blue">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                </div>
+                <h3>Career Roadmap</h3>
+            </div>
+
+            <div class="form-group">
+                <label>Current Role</label>
+                <input type="text" [(ngModel)]="p.currentRole" placeholder="e.g. Software Developer">
+            </div>
+
+            <div class="form-group">
+                <label>Target Role (Career Goal)</label>
+                <input type="text" [(ngModel)]="p.targetRole" placeholder="e.g. Senior Full Stack Architect">
+            </div>
+
+            <div class="form-group">
+                <label>Years of Experience</label>
+                <input type="number" [(ngModel)]="p.yearsOfExperience" min="0" max="50">
+            </div>
+
+            <div class="career-preview">
+                <div class="preview-title">Recommendation Impact</div>
+                <p>Setting your <strong>Target Role</strong> helps our AI suggest the most relevant courses to help you
+                    reach your next career milestone.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-actions">
+        @if (message(); as msg) {
+        <div class="message-toast" [class]="msg.type">
+            {{ msg.text }}
+        </div>
+        }
+        <button class="btn btn-save" [disabled]="isSaving()" (click)="saveProfile()">
+            @if (isSaving()) {
+            <span class="spinner-small"></span>
+            Saving Changes...
+            } @else {
+            Update Profile
+            }
+        </button>
+    </div>
+    }
+    }
+</div>

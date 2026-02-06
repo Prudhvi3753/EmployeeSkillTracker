@@ -1,0 +1,150 @@
+<div class="management-container">
+    <div class="header">
+        <div class="title-section">
+            <h1>Course Management</h1>
+            <p class="text-secondary">Upload and manage educational content for your team.</p>
+        </div>
+        <button class="add-btn" (click)="openAddModal()">
+            <i class="fas fa-plus"></i> Add New Course
+        </button>
+    </div>
+
+    @if (isLoading()) {
+    <div class="empty-state">
+        <p>Loading courses...</p>
+    </div>
+    } @else {
+    @if (courses().length > 0) {
+    <div class="course-grid">
+        @for (course of courses(); track course.courseId) {
+        <div class="course-card">
+            <div class="card-header">
+                <span class="badge" [ngClass]="'badge-' + course.level">{{course.level}}</span>
+                <div class="actions">
+                    <button class="action-btn edit-btn" (click)="openEditModal(course)" title="Edit">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="action-btn delete-btn" (click)="deleteCourse(course.courseId)" title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+            <h3>{{course.title}}</h3>
+            <p class="description">{{course.description || 'No description provided.'}}</p>
+            <div class="card-footer">
+                <div class="meta-info">
+                    <div><i class="fas fa-tag"></i> {{course.category || 'General'}}</div>
+                    <div><i class="fas fa-clock"></i> {{course.durationHours}} Hours</div>
+                </div>
+                <div class="meta-info text-right">
+                    <div>Rank: {{course.provider || 'Internal'}}</div>
+                    <div [style.color]="course.isActive ? '#4ade80' : '#f87171'">
+                        {{course.isActive ? '● Active' : '○ Inactive'}}
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+    } @else {
+    <div class="empty-state">
+        <i class="fas fa-graduation-cap fa-3x mb-3"></i>
+        <h3>No courses uploaded yet.</h3>
+        <p>Click the "Add New Course" button to get started.</p>
+    </div>
+    }
+    }
+
+    <!-- Add/Edit Modal -->
+    @if (showModal()) {
+    <div class="modal-overlay" (click)="closeModal()">
+        <div class="modal-content" (click)="$event.stopPropagation()">
+            <div class="modal-header">
+                <h2>{{editingCourse() ? 'Edit Course' : 'Add New Course'}}</h2>
+                <button class="close-btn" (click)="closeModal()">&times;</button>
+            </div>
+
+            @if (errorMessage()) {
+            <div class="alert alert-error">
+                <i class="fas fa-exclamation-circle"></i> {{errorMessage()}}
+            </div>
+            }
+
+            @if (successMessage()) {
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i> {{successMessage()}}
+            </div>
+            }
+
+            <form (ngSubmit)="saveCourse()">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Course Title*</label>
+                        <input type="text" [(ngModel)]="formData.title" name="title" required
+                            placeholder="e.g. Mastering Angular Signals" [disabled]="isLoading()">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Description</label>
+                        <textarea [(ngModel)]="formData.description" name="description" rows="3"
+                            placeholder="Briefly describe the course goals..." [disabled]="isLoading()"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Category</label>
+                        <input type="text" [(ngModel)]="formData.category" name="category" placeholder="e.g. Frontend"
+                            [disabled]="isLoading()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Difficulty Level</label>
+                        <select [(ngModel)]="formData.level" name="level" [disabled]="isLoading()">
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Duration (Hours)</label>
+                        <input type="number" [(ngModel)]="formData.durationHours" name="durationHours"
+                            [disabled]="isLoading()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Provider</label>
+                        <input type="text" [(ngModel)]="formData.provider" name="provider"
+                            placeholder="e.g. Udemy, Internal" [disabled]="isLoading()">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Course URL</label>
+                        <input type="url" [(ngModel)]="formData.courseUrl" name="courseUrl" placeholder="https://..."
+                            [disabled]="isLoading()">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" [(ngModel)]="formData.isActive" name="isActive"
+                                style="width: auto; margin-right: 0.5rem;" [disabled]="isLoading()">
+                            Course is Active
+                        </label>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="cancel-btn" (click)="closeModal()"
+                        [disabled]="isLoading()">Cancel</button>
+                    <button type="submit" class="save-btn" [disabled]="!formData.title || isLoading()">
+                        @if (isLoading()) {
+                        <i class="fas fa-spinner fa-spin"></i> Saving...
+                        } @else {
+                        {{editingCourse() ? 'Update Course' : 'Create Course'}}
+                        }
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    }
+</div>

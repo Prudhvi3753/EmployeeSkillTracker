@@ -1,0 +1,52 @@
+<div class="recommendations-container">
+    <header class="header">
+        <span class="badge-new">Career Path</span>
+        <h1>Software Engineer Roadmap</h1>
+        <p>A curated sequence of courses designed to transform you into a professional Software Engineer.</p>
+    </header>
+
+    @if (isLoading()) {
+    <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Generating roadmap...</p>
+    </div>
+    } @else {
+    <div class="recommendations-grid">
+        @for (rec of recommendations(); track rec.courseName) {
+        <div class="course-card">
+            <div class="card-content">
+                <div class="card-header">
+                    <span class="skill-label">{{ rec.skillName }}</span>
+                    <div class="priority-indicator" [class]="getPriorityClass(rec.priority)">
+                        <span class="dot"></span>
+                        {{ rec.priority }}
+                    </div>
+                </div>
+
+                <h3 class="course-name">{{ rec.courseName }}</h3>
+                <p class="course-provider">Provider: <strong>{{ rec.provider }}</strong></p>
+
+                <div class="reasoning-box">
+                    <div class="reasoning-header">
+                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        Why this step?
+                    </div>
+                    <p class="reason-text">{{ rec.reason }}</p>
+                </div>
+
+                <div class="card-footer">
+                    <button class="start-btn">Start Learning</button>
+                </div>
+            </div>
+        </div>
+        } @empty {
+        <div class="empty-state">
+            <p>No roadmap courses found.</p>
+        </div>
+        }
+    </div>
+    }
+</div>

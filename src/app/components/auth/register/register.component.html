@@ -1,0 +1,69 @@
+<div class="auth-container">
+    <div class="auth-left">
+        <div class="brand">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="white" stroke="white" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M2 17L12 22L22 17" stroke="white" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 12L12 17L22 12" stroke="white" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+            <span class="brand-name">TalentForge</span>
+        </div>
+
+        <div class="welcome-section">
+            <h1>Join Our Platform</h1>
+            <p>Create your profile, showcase your skills, and unlock personalized learning recommendations.</p>
+        </div>
+    </div>
+
+    <div class="auth-right">
+        <div class="auth-card" style="max-width: 520px;">
+            <div class="auth-header">
+                <h2>Create Account</h2>
+                <p>Fill in your details to get started</p>
+            </div>
+
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" [(ngModel)]="regData.name" placeholder="John Anderson"
+                    autocomplete="name">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" [(ngModel)]="regData.email"
+                    placeholder="john.anderson@company.com" autocomplete="email">
+            </div>
+
+            <div class="form-group">
+                <label for="role">Role</label>
+                <input id="role" name="role" type="text" [(ngModel)]="regData.role" placeholder="Senior Developer"
+                    autocomplete="organization-title">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-input">
+                    <input id="password" name="password" type="password" [(ngModel)]="regData.password"
+                        placeholder="••••••••" autocomplete="new-password">
+                </div>
+            </div>
+
+            <button class="auth-btn primary" (click)="register()">
+                Sign Up
+            </button>
+
+            @if (error()) {
+            <p style="color: #ef4444; text-align: center; margin-top: 1rem;">{{ error() }}</p>
+            }
+
+            <div class="auth-footer">
+                Already have an account? <a routerLink="/login">Sign in</a>
+            </div>
+        </div>
+    </div>
+</div>

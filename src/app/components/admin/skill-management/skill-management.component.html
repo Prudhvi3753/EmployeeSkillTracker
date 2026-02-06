@@ -1,0 +1,52 @@
+<div class="card glass">
+    <div class="header">
+        <h1>All Employee Skills</h1>
+        <p class="text-secondary">Viewing all skills registered by employees across the organization.</p>
+    </div>
+
+    @if (isLoading()) {
+    <div class="loading-container">
+        <div class="spinner"></div>
+        <p>Loading employee skills...</p>
+    </div>
+    } @else {
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Employee ID</th>
+                    <th>Skill Name</th>
+                    <th>Category</th>
+                    <th>Proficiency</th>
+                    <th>Last Updated</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (skill of allEmployeeSkills(); track skill.userSkillId) {
+                <tr>
+                    <td>
+                        <div class="employee-info">
+                            <span class="employee-id">#{{ skill.employeeId }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="skill-badge">{{ skill.skill?.skillName }}</span>
+                    </td>
+                    <td>{{ skill.skill?.category }}</td>
+                    <td>
+                        <span class="proficiency-tag" [class]="skill.proficiencyLevel.toLowerCase()">
+                            {{ skill.proficiencyLevel }}
+                        </span>
+                    </td>
+                    <td>{{ skill.lastUpdated | date:'mediumDate' }}</td>
+                </tr>
+                } @empty {
+                <tr>
+                    <td colspan="6" class="empty-row">No employee skills found.</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    }
+</div>

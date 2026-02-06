@@ -1,0 +1,174 @@
+<header class="header">
+    @if (currentEmployee()) {
+    <h1>Welcome back, {{ currentEmployee()?.name }}!</h1>
+    } @else {
+    <h1>Welcome back!</h1>
+    }
+    <p>Here's an overview of your skill development progress and recommendations.</p>
+</header>
+
+@if (isLoading()) {
+<div class="loading-container">
+    <div class="spinner"></div>
+    <p style="margin-top: 1rem; color: #64748b; font-weight: 500;">Loading your dashboard...</p>
+</div>
+} @else {
+<!-- KPI Metrics -->
+<div class="metrics-grid">
+    <div class="metric-card">
+        <div class="metric-info">
+            <span class="metric-label">Total Skills</span>
+            <span class="metric-value">{{ metrics().totalSkills }}</span>
+        </div>
+        <div class="metric-icon icon-blue">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+            </svg>
+        </div>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-info">
+            <span class="metric-label">Skill Gaps</span>
+            <span class="metric-value">{{ metrics().skillGaps }}</span>
+        </div>
+        <div class="metric-icon icon-orange">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+        </div>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-info">
+            <span class="metric-label">Enrolled</span>
+            <span class="metric-value">{{ metrics().coursesEnrolled }}</span>
+        </div>
+        <div class="metric-icon icon-purple">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+        </div>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-info">
+            <span class="metric-label">Completion</span>
+            <span class="metric-value">{{ metrics().completionPercentage }}%</span>
+        </div>
+        <div class="metric-icon icon-green">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="22 11.08 12 19 5 12.5" />
+                <circle cx="12" cy="12" r="10" />
+            </svg>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <!-- Skill Category Distribution -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3b82f6" stroke-width="2">
+                    <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                    <path d="M22 12A10 10 0 0 0 12 2v10z" />
+                </svg>
+                Skill Category Distribution
+            </h3>
+        </div>
+        <div class="distribution-list">
+            @for (item of categoryDistribution(); track item.category) {
+            <div class="dist-item">
+                <div class="dist-info">
+                    <span>{{ item.category }}</span>
+                    <span>{{ item.count }} Skills</span>
+                </div>
+                <div class="progress-bg">
+                    <div class="progress-fill" [style.width.%]="(item.count / metrics().totalSkills) * 100"></div>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+
+    <!-- Skill Level Distribution -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3b82f6" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10" />
+                    <line x1="12" y1="20" x2="12" y2="4" />
+                    <line x1="6" y1="20" x2="6" y2="14" />
+                </svg>
+                Skill Level Distribution
+            </h3>
+        </div>
+        <div class="chart-container">
+            @for (item of levelDistribution(); track item.level) {
+            <div class="chart-bar-wrapper">
+                <div class="chart-bar" [style.height.px]="item.count * 40"></div>
+                <span class="chart-label">{{ item.level }}</span>
+            </div>
+            }
+        </div>
+    </div>
+
+    <!-- Role Readiness -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3b82f6" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+                Role Readiness
+            </h3>
+        </div>
+        <div class="readiness-container">
+            <div class="readiness-circle">
+                <span class="readiness-value">{{ roleReadiness().percentage }}%</span>
+                <span class="readiness-label">Ready</span>
+            </div>
+            <div class="missing-skills">
+                <h4 style="font-size: 1rem; margin-bottom: 1rem; color: #1e293b;">Top Missing Skills for your Role:</h4>
+                <div style="display: flex; flex-wrap: wrap;">
+                    @for (skill of roleReadiness().missingSkills; track skill) {
+                    <span class="skill-tag">{{ skill }}</span>
+                    } @empty {
+                    <p style="color: #10b981; font-weight: 600;">You have all the required skills!</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3b82f6" stroke-width="2">
+                    <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                </svg>
+                Recommended Courses
+            </h3>
+        </div>
+        <div class="distribution-list">
+            @for (rec of recommendations(); track rec) {
+            <div class="dist-item"
+                style="padding: 1rem; border: 1px solid #f1f5f9; border-radius: 0.75rem; background: #f8fafc;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-weight: 700; color: #1e293b;">{{ rec }}</span>
+                    <button class="btn btn-primary"
+                        style="padding: 0.25rem 0.75rem; font-size: 0.75rem;">Enroll</button>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+}
